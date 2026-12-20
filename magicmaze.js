@@ -1,5 +1,4 @@
 /**
- *
  *------
  * BGA framework: © Gregory Isabelli <gisabelli@boardgamearena.com> & Emmanuel Colin <ecolin@boardgamearena.com>
  * MagicMaze implementation : © Patrick Xia <patrick.xia@gmail.com>
@@ -1378,7 +1377,7 @@ function (dojo, declare) {
         el.style('visibility', 'hidden')
       }
     },
-    setupNotifications: function (gamedatas) {
+    setupNotifications: function () {
       dojo.subscribe('tileAdded', this, 'notif_tileAdded')
       dojo.subscribe('tokenMoved', this, 'notif_tokenMoved')
       dojo.subscribe('nextTile', this, 'notif_nextTile')
