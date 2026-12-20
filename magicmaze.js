@@ -1,4 +1,5 @@
 /**
+ *
  *------
  * BGA framework: © Gregory Isabelli <gisabelli@boardgamearena.com> & Emmanuel Colin <ecolin@boardgamearena.com>
  * MagicMaze implementation : © Patrick Xia <patrick.xia@gmail.com>
@@ -150,8 +151,8 @@ function updateWarpHighlight (dojo, obj) {
 
 function setupAbilities (dojo, obj) {
   $('playerlist').innerText = ''
-  for (const playerId in obj.players) {
-    const player = obj.players[playerId]
+  for (const playerId in obj.gamedatas.players) {
+    const player = obj.gamedatas.players[playerId]
     const parentID = `player_board_${playerId}`
     const els = dojo.query(`#${parentID} .mm_abilityblock`)
     if (els.length === 0) {
@@ -191,7 +192,7 @@ function setupAbilities (dojo, obj) {
     }, playerEl)
     const abilities =
           getRoles(
-            Object.keys(obj.players).length,
+            Object.keys(obj.gamedatas.players).length,
             player.no,
             obj.flips)
     obj.abilities[playerId] = abilities
@@ -207,9 +208,9 @@ function setupAbilities (dojo, obj) {
     }
   }
   if (!obj.isSpectator) {
-    const player = obj.players[obj.player_id]
+    const player = obj.gamedatas.players[obj.player_id]
     const displaycontainer = dojo.query(`#mm_bigabilitydisplay_container`)[0]
-    const abilities = getRoles(Object.keys(obj.players).length,
+    const abilities = getRoles(Object.keys(obj.gamedatas.players).length,
                                player.no, obj.flips)
     displaycontainer.innerText = ''
     const backgroundEl = dojo.create('div', {
@@ -1065,6 +1066,7 @@ function (dojo, declare) {
       }
 
       // This needs to access some properties created earlier, do this as late as possible.
+      this.gamedatas = gamedatas
       setupAbilities(dojo, this)
       // Setup game notifications to handle (see "setupNotifications" method below)
       this.setupNotifications()
@@ -1376,7 +1378,7 @@ function (dojo, declare) {
         el.style('visibility', 'hidden')
       }
     },
-    setupNotifications: function () {
+    setupNotifications: function (gamedatas) {
       dojo.subscribe('tileAdded', this, 'notif_tileAdded')
       dojo.subscribe('tokenMoved', this, 'notif_tokenMoved')
       dojo.subscribe('nextTile', this, 'notif_nextTile')

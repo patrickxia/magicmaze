@@ -657,24 +657,22 @@ class MagicMaze extends Table {
         }
 
         $sql = 'select token_id, position_x, position_y, exited from tokens for update';
-        //$allPositions = self::getNonEmptyCollectionFromDB($sql);
-        $res = self::DbQuery($sql);
+        $allPositions = self::getNonEmptyCollectionFromDB($sql);
         $others = array();
 
         $oldx = -9999;
         $oldy = -9999;
-        while ($row = $res->fetch_row()) {
-            if ($row[0] == $token_id) {
-                $oldx = $row[1];
-                $oldy = $row[2];
-                if ($row[3]) {
+        foreach ($allPositions as $id => $row) {
+            if ($id == $token_id) {
+                $oldx = $row['position_x'];
+                $oldy = $row['position_y'];
+                if ($row['exited']) {
                     throw new BgaUserException(self::_('already exited'));
                 }
             } else {
-                $others[getKey($row[1], $row[2])] = 1;
+                $others[getKey($row['position_x'], $row['position_y'])] = 1;
             }
         }
-        $res->close();
 
         if ($this->checkDeadline(true) === false) {
             return null;
